@@ -1,0 +1,50 @@
+name: Java CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test-and-build:
+    name: Test and build executable jar
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Run unit tests
+        run: mvn -B test
+
+      - name: Build executable jar
+        run: mvn -B -DskipTests package
+
+      - name: Smoke test executable jar
+        run: |
+          output=$(java -jar target/java-app-1.0.0.jar add 2 3)
+          echo "$output"
+          echo "$output" | grep -q "= 5.0000"
+
+      - name: Upload executable jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: java-app-jar
+          path: target/java-app-1.0.0.jar
+          if-no-files-found: error
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: target/surefire-reports/
+          if-no-files-found: ignore

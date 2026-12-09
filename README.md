@@ -1,5 +1,7 @@
 # Java-калькулятор с CI в GitHub Actions
 
+[![Java CI](https://github.com/Sam1x812/java-app/actions/workflows/ci.yml/badge.svg)](https://github.com/Sam1x812/java-app/actions/workflows/ci.yml)
+
 Простое консольное приложение на Java 21 (Maven), покрытое тестами JUnit 5.
 Пайплайн GitHub Actions прогоняет тесты, собирает исполняемый jar и публикует его
 в артефактах сборки.

@@ -35,7 +35,7 @@ jobs:
           echo "$output" | grep -q "= 5.0000"
 
       - name: Upload executable jar
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: java-app-jar
           path: target/java-app-1.0.0.jar
@@ -43,7 +43,7 @@ jobs:
 
       - name: Upload test reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: surefire-reports
           path: target/surefire-reports/
